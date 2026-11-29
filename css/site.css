@@ -349,6 +349,11 @@ strong { font-weight: 500; }
 .article .eyebrow a { color: var(--red); text-decoration: none; }
 .article .byline { font-size: var(--f-small); color: #555; margin-bottom: 2em; }
 .article .lead { font-size: var(--f-faq); line-height: 1.4; }
+.article h3 { font-size: var(--f-faq); margin: 1.4em 0 .4em; }
+.article .table-wrap { overflow-x: auto; margin: 1em 0 1.5em; }
+.article table { width: 100%; border-collapse: collapse; font-size: var(--f-small); }
+.article th, .article td { text-align: left; padding: .6em .7em; border-bottom: 1px solid rgba(0,0,0,.12); vertical-align: top; }
+.article th { background: var(--beige, #efe7d0); font-weight: 600; }
 .faq-light { margin-top: 3em; border-top: 1px solid rgba(0,0,0,.15); }
 .faq-light details { border-bottom: 1px solid rgba(0,0,0,.15); }
 .faq-light summary { list-style: none; cursor: pointer; padding: 18px 40px 18px 0; position: relative; font-size: var(--f-body); }

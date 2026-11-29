@@ -64,12 +64,16 @@
   "hash": "f652dbfaf1c7abbd9ef5e2a9f459d4d4c55e3216"
  },
  "/resources/": {
-  "date": "2026-11-08",
-  "hash": "a1e7d692d72ec1192163a7de6e7398b338446801"
+  "date": "2026-11-29",
+  "hash": "79106d8f2635b724bb75d7f3ad319628fc71a8dd"
  },
  "/resources/ghostwriting-vs-book-coaching/": {
   "date": "2026-11-23",
   "hash": "0925a704deb45c37d3fe871d1747c57b4147a846"
+ },
+ "/resources/publishing-paths/": {
+  "date": "2026-11-29",
+  "hash": "e6468d2611774c58392ce19b239d31ad7367f462"
  },
  "/seeds-of-subversion-noa-tal/": {
   "date": "2026-11-23",

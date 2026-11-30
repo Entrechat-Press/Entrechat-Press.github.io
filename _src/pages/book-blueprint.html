@@ -21,7 +21,12 @@ image: @24b86361
 .checkout .btn { width: 100%; }
 .checkout .fine { font-size: .95rem; margin: 1.2em 0 0; opacity: .85; }
 .checkout .fine a { color: inherit; }
-.checkout .swap { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
+.cur { display: inline-flex; border: 1px solid var(--red); border-radius: 999px; overflow: hidden; margin: 0 0 14px; font-size: .85rem; }
+.cur label { cursor: pointer; }
+.cur input { position: absolute; opacity: 0; pointer-events: none; }
+.cur span { display: block; padding: 4px 14px; color: var(--red); transition: background .15s, color .15s; }
+.cur input:checked + span { background: var(--red); color: var(--cream); }
+.cur input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: -3px; }
 @media (max-width: 900px) { .bp-steps, .bp-get { grid-template-columns: 1fr; } }
 </style>
 
@@ -110,29 +115,32 @@ image: @24b86361
     <h2 class="center"><strong>Let's build your book.</strong></h2>
     <p class="center mid">One session. A clear plan for your whole book.</p>
     <div class="checkout">
+      <div class="cur" role="radiogroup" aria-label="Currency">
+        <label><input type="radio" name="cur" value="CAD" checked><span>CAD</span></label>
+        <label><input type="radio" name="cur" value="USD"><span>USD</span></label>
+      </div>
       <p class="price" id="bp-price">$900 <small>CAD</small></p>
       <p class="note" id="bp-note">Your 60-minute session, your Book Blueprint and your Book Map. Plus tax.</p>
       <a class="btn" id="bp-pay" href="https://buy.stripe.com/cNi5kD6Iy0Xne3R5402880c">Book my Blueprint session</a>
-      <p class="fine"><span id="bp-swap-txt">Outside Canada?</span> <button type="button" class="swap" id="bp-swap">See the price in USD</button><br>Have questions first? <a href="/discovery-call/">Book a free discovery call</a>.</p>
+      <p class="fine">Have questions first? <a href="/discovery-call/">Book a free discovery call</a>.</p>
     </div>
   </div>
 </section>
 <script>
 (function () {
   var opts = {
-    CAD: { price: '$900 <small>CAD</small>', note: 'Your 60-minute session, your Book Blueprint and your Book Map. Plus tax.', url: 'https://buy.stripe.com/cNi5kD6Iy0Xne3R5402880c', txt: 'Outside Canada?', swap: 'See the price in USD', other: 'USD' },
-    USD: { price: '$700 <small>USD</small>', note: 'Your 60-minute session, your Book Blueprint and your Book Map.', url: 'https://buy.stripe.com/5kQ3cvff48pP0d10NK2880d', txt: 'In Canada?', swap: 'See the price in CAD', other: 'CAD' }
+    CAD: { price: '$900 <small>CAD</small>', note: 'Your 60-minute session, your Book Blueprint and your Book Map. Plus tax.', url: 'https://buy.stripe.com/cNi5kD6Iy0Xne3R5402880c' },
+    USD: { price: '$700 <small>USD</small>', note: 'Your 60-minute session, your Book Blueprint and your Book Map.', url: 'https://buy.stripe.com/5kQ3cvff48pP0d10NK2880d' }
   };
-  var cur = 'CAD';
+  var radios = document.querySelectorAll('.cur input');
   function set(c) {
-    var o = opts[c]; cur = c;
+    var o = opts[c];
     document.getElementById('bp-price').innerHTML = o.price;
     document.getElementById('bp-note').textContent = o.note;
     document.getElementById('bp-pay').href = o.url;
-    document.getElementById('bp-swap-txt').textContent = o.txt;
-    document.getElementById('bp-swap').textContent = o.swap;
+    radios.forEach(function (r) { r.checked = r.value === c; });
   }
-  document.getElementById('bp-swap').addEventListener('click', function () { set(opts[cur].other); });
+  radios.forEach(function (r) { r.addEventListener('change', function () { set(r.value); }); });
   // Visitors outside Canada start on USD.
   try {
     var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';

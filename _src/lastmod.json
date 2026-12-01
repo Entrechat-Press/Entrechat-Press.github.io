@@ -15,6 +15,10 @@
   "date": "2026-11-20",
   "hash": "ab5e54ca6abdc501eb5c5c76078f8233a44acdf1"
  },
+ "/assisted-self-publishing/": {
+  "date": "2026-12-01",
+  "hash": "959d88855503eabc5aefa6ffecd08b2b868861be"
+ },
  "/book-blueprint-booking/": {
   "date": "2026-11-30",
   "hash": "54bf61aced12c9b611cdad7cd02b81f1fe51b9c1"
@@ -29,7 +33,7 @@
  },
  "/book-blueprint/": {
   "date": "2026-11-30",
-  "hash": "7c19b6aa6a678802f452fe1c627f813bbb824ede"
+  "hash": "1f981723389a1d59e5c17c2f1821a0a91c8e9340"
  },
  "/book-cover-design/": {
   "date": "2026-11-23",
@@ -64,8 +68,8 @@
   "hash": "9f21c97933c18d2ba6bd1284a78ea67255287c7c"
  },
  "/publish/": {
-  "date": "2026-11-23",
-  "hash": "e8659878885f3fee5ff65122ff88e61c063bd95b"
+  "date": "2026-12-01",
+  "hash": "b748082af1449f8a1b38700e26ba17b589ea639d"
  },
  "/publishing-onboarding/": {
   "date": "2026-11-23",

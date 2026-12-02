@@ -73,7 +73,7 @@
  },
  "/resources/": {
   "date": "2026-12-02",
-  "hash": "b128920bf41307c98b45dc56dad8a25ec1a866be"
+  "hash": "8f493dde76cc1676b1bda023b82ddd7125b12706"
  },
  "/resources/ghostwriting-vs-book-coaching/": {
   "date": "2026-11-23",
@@ -86,6 +86,10 @@
  "/resources/publishing-paths/": {
   "date": "2026-11-29",
   "hash": "e6468d2611774c58392ce19b239d31ad7367f462"
+ },
+ "/resources/who-is-my-book-for/": {
+  "date": "2026-12-02",
+  "hash": "74f8f042f76becb83fb5b9c7cf4303cbd3a6abeb"
  },
  "/seeds-of-subversion-noa-tal/": {
   "date": "2026-11-23",

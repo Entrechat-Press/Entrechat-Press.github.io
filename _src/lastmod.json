@@ -72,12 +72,16 @@
   "hash": "f652dbfaf1c7abbd9ef5e2a9f459d4d4c55e3216"
  },
  "/resources/": {
-  "date": "2026-11-29",
-  "hash": "79106d8f2635b724bb75d7f3ad319628fc71a8dd"
+  "date": "2026-12-02",
+  "hash": "b128920bf41307c98b45dc56dad8a25ec1a866be"
  },
  "/resources/ghostwriting-vs-book-coaching/": {
   "date": "2026-11-23",
   "hash": "0925a704deb45c37d3fe871d1747c57b4147a846"
+ },
+ "/resources/is-my-book-idea-good-enough/": {
+  "date": "2026-12-02",
+  "hash": "53114ec3b7e46ef388783cd952fa161c78a2b827"
  },
  "/resources/publishing-paths/": {
   "date": "2026-11-29",

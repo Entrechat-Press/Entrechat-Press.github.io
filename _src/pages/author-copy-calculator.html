@@ -1,113 +1,78 @@
 <!--
-title: Author Copy Calculator | Entrechat Press
+title: Order Author Copies | Entrechat Press
 description: Work out the cost of an author copy order for your Entrechat Press book.
 path: /author-copy-calculator/
 noindex: yes
 -->
 <section class="sec t-beige form-page">
   <div class="wrap">
-    <h1 class="center">Author Copy Calculator</h1>
-    <p class="center">Pick your book and how many paperback copies you’d like, and see what your order costs.</p>
+    <h1 class="center">Order Author Copies</h1>
+    <p class="center">Pick your book and how many paperback copies you’d like, and see your total before you order.</p>
     <div class="calc" id="copy-calc">
       <h2>Your author copy order</h2>
-      <p class="calc-cad">Choose Amazon.ca for prices in Canadian dollars (CAD), or Amazon.com for US dollars (USD).</p>
-      <div class="calc-in ac-in">
+      <p class="calc-cad">Pay in Canadian dollars (Amazon.ca price) or US dollars (Amazon.com price).</p>
+      <div class="calc-in">
         <label>Book
           <select id="a-book"></select>
         </label>
-        <label>Order from
+        <label>Pay in
           <select id="a-store">
-            <option value="ca">Amazon.ca (CAD)</option>
-            <option value="com">Amazon.com (USD)</option>
+            <option value="ca">CAD (Amazon.ca)</option>
+            <option value="com">USD (Amazon.com)</option>
           </select>
         </label>
-        <label>Pages
-          <input id="a-pages" type="number" min="24" max="828" step="2" inputmode="numeric">
-        </label>
         <label>Copies
-          <input id="a-qty" type="number" min="1" step="1" value="10" inputmode="numeric">
+          <input id="a-qty" type="number" min="15" step="1" value="25" inputmode="numeric">
         </label>
       </div>
       <div class="calc-out" id="a-out" aria-live="polite"></div>
-      <p class="calc-note">Paperback, black ink, standard trim size. Print cost uses Amazon KDP’s printing cost formula (a fixed cost per book plus a cost per page). Retail prices are rounded to the nearest dollar. Shipping and tax aren’t included: Amazon adds them at checkout, based on where the books are going.</p>
+      <p class="calc-note">Author copies are 50% off the book’s Amazon paperback price. Shipping: 15–49 copies $15, 50–99 copies $30, 100–249 copies $60; 250 or more copies are quoted separately. Orders paid in CAD include 13% HST.</p>
     </div>
   </div>
 </section>
 
-<style>
-.ac-in { grid-template-columns: 1.4fr 1fr 1fr; }
-.ac-in label:first-child { grid-column: 1 / -1; }
-.ac-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.ac-opt { background: var(--beige); padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; }
-.ac-opt h3 { font-size: 1.05rem; margin: 0; }
-.ac-opt .ac-how { font-size: .85rem; color: #555; margin: 0 0 6px; }
-.ac-opt .ac-row { display: flex; justify-content: space-between; gap: 12px; font-size: .95rem; }
-.ac-opt .ac-total { border-top: 1px solid #c9bfa8; padding-top: 8px; margin-top: 4px; font-size: 1.1rem; }
-.ac-opt .ac-total strong { color: var(--red); font-weight: 500; }
-@media (max-width: 700px) { .ac-in { grid-template-columns: 1fr 1fr; } .ac-in label:nth-child(2) { grid-column: 1 / -1; } .ac-two { grid-template-columns: 1fr; } }
-</style>
-
 <script>
 (function () {
-  // Page counts: Thinking On Your Feet, Through Darkness I Saw Light and Seeds of Subversion from the final print interior PDFs in Drive (Dec 3, 2026).
-  // write it. from the paperback's retail listing (150 pages). The rest are blank until we add them; authors can type their page count.
-  // Retail prices: the same rounded prices as the bulk order page (CAD from Amazon.ca, USD from the EP Books Register).
+  // Paperback prices: the same Amazon prices as the bulk order page (CAD from Amazon.ca, USD list price), rounded to the nearest dollar.
   var BOOKS = [
-    { title: "Thinking On Your Feet", author: "Chris Graham", pages: 142, retail: { ca: 24, com: 20 } },
-    { title: "Through Darkness I Saw Light", author: "Rebecca Azuelos", pages: 176, retail: { ca: 22, com: 20 } },
-    { title: "If I Can, You Can", author: "Damindra Dias", pages: null, retail: { ca: 25, com: 22 } },
-    { title: "Seeds of Subversion", author: "Noa Tal", pages: 515, retail: { ca: 30, com: 22 } },
-    { title: "The $50M Consulting Firm", author: "Mark Orttung & Doug Taylor", pages: null, retail: { ca: 22, com: 15 } },
-    { title: "White Men, I Need You!", author: "Sema Burney", pages: null, retail: { ca: 25, com: 19 } },
-    { title: "Thank God I Failed", author: "Orlando Da Silva", pages: null, retail: { ca: 30, com: 22 } },
-    { title: "write it.", author: "Adina Samuels", pages: 150, retail: { ca: 14, com: null } }
+    { title: "Thinking On Your Feet", author: "Chris Graham", price: { ca: 24, com: 20 } },
+    { title: "Through Darkness I Saw Light", author: "Rebecca Azuelos", price: { ca: 22, com: 20 } },
+    { title: "If I Can, You Can", author: "Damindra Dias", price: { ca: 25, com: 22 } },
+    { title: "Seeds of Subversion", author: "Noa Tal", price: { ca: 30, com: 22 } },
+    { title: "The $50M Consulting Firm", author: "Mark Orttung & Doug Taylor", price: { ca: 22, com: 15 } },
+    { title: "White Men, I Need You!", author: "Sema Burney", price: { ca: 25, com: 19 } },
+    { title: "Thank God I Failed", author: "Orlando Da Silva", price: { ca: 30, com: 22 } },
+    { title: "write it.", author: "Adina Samuels", price: { ca: 14, com: null } }
   ];
-  // Amazon KDP paperback printing cost, black ink, regular trim sizes (kdp.amazon.com help topic G201834330, checked Dec 3, 2026).
-  // 24–110 pages: fixed cost only. 110–828 pages: fixed cost + cost per page.
-  var KDP = {
-    ca:  { cur: "CAD", shortFixed: 2.99, fixed: 1.26, perPage: 0.016 },
-    com: { cur: "USD", shortFixed: 2.30, fixed: 1.00, perPage: 0.012 }
-  };
-  var AUTHOR_DISCOUNT = 0.5; // 50% off retail, per the publishing agreement
+  var AUTHOR_DISCOUNT = 0.5;  // author pays 50% of the Amazon paperback price
+  var HST = 0.13;             // CAD orders only, on books + shipping
+  var MIN = 15;
+  var SHIPPING = [ { min: 250, fee: null }, { min: 100, fee: 60 }, { min: 50, fee: 30 }, { min: 15, fee: 15 } ]; // null = quoted separately
 
   var $ = function (id) { return document.getElementById(id); };
-  var book = $('a-book'), store = $('a-store'), pages = $('a-pages'), qty = $('a-qty'), out = $('a-out');
+  var book = $('a-book'), store = $('a-store'), qty = $('a-qty'), out = $('a-out');
   BOOKS.forEach(function (b, i) { var o = document.createElement('option'); o.value = i; o.textContent = '“' + b.title + '” by ' + b.author; book.appendChild(o); });
   var r2 = function (n) { return Math.round(n * 100) / 100; };
-  var money = function (n, cur) { return '$' + n.toLocaleString('en-CA', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ' + cur; };
   var esc = function (s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; };
 
-  function printCost(p, k) { return r2(p <= 110 ? k.shortFixed : k.fixed + p * k.perPage); }
-
   function update() {
-    var b = BOOKS[book.value], k = KDP[store.value], cur = k.cur;
-    var n = Math.max(0, Math.floor(+qty.value || 0)), p = Math.floor(+pages.value || 0);
-    if (n < 1) { out.innerHTML = '<p class="calc-small">Enter how many copies you’d like.</p>'; return; }
-    var html = '<div class="ac-two">';
-    // Option 1: print cost
-    if (p >= 24 && p <= 828) {
-      var each = printCost(p, k);
-      html += '<div class="ac-opt"><h3>Print cost</h3><p class="ac-how">What Amazon charges to print each copy (' + p + ' pages)</p>' +
-        '<div class="ac-row"><span>Per copy</span><span>' + money(each, cur) + '</span></div>' +
-        '<div class="ac-row ac-total"><span>' + n + (n === 1 ? ' copy' : ' copies') + '</span><strong>' + money(r2(each * n), cur) + '</strong></div></div>';
-    } else {
-      html += '<div class="ac-opt"><h3>Print cost</h3><p class="ac-how">Enter the book’s page count (24 to 828) to see the print cost. It’s on the book’s copyright page or Amazon listing.</p></div>';
-    }
-    // Option 2: 50% off retail
-    var rp = b.retail[store.value];
-    if (rp) {
-      var half = r2(rp * AUTHOR_DISCOUNT);
-      html += '<div class="ac-opt"><h3>50% off retail</h3><p class="ac-how">Half the list price of ' + money(rp, cur) + '</p>' +
-        '<div class="ac-row"><span>Per copy</span><span>' + money(half, cur) + '</span></div>' +
-        '<div class="ac-row ac-total"><span>' + n + (n === 1 ? ' copy' : ' copies') + '</span><strong>' + money(r2(half * n), cur) + '</strong></div></div>';
-    } else {
-      html += '<div class="ac-opt"><h3>50% off retail</h3><p class="ac-how">“' + esc(b.title) + '” has no ' + cur + ' list price yet. Try Amazon.ca.</p></div>';
-    }
-    out.innerHTML = html + '</div><p class="calc-big" style="font-size:var(--f-small)">Plus shipping and tax, added at checkout.</p>';
+    var b = BOOKS[book.value], cad = store.value === 'ca', cur = cad ? 'CAD' : 'USD';
+    var money = function (n) { return '$' + n.toLocaleString('en-CA', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ' + cur; };
+    var price = b.price[store.value], n = Math.max(0, Math.floor(+qty.value || 0));
+    if (!price) { out.innerHTML = '<p class="calc-small">“' + esc(b.title) + '” doesn’t have a US price yet. Choose CAD, or email us for a USD quote.</p>'; return; }
+    if (n < MIN) { out.innerHTML = '<p class="calc-small">Author copy orders start at ' + MIN + ' copies.</p>'; return; }
+    var each = r2(price * AUTHOR_DISCOUNT), books = r2(each * n);
+    var ship = null; for (var i = 0; i < SHIPPING.length; i++) if (n >= SHIPPING[i].min) { ship = SHIPPING[i].fee; break; }
+    var quoted = ship === null, sub = books + (quoted ? 0 : ship), tax = cad ? r2(sub * HST) : 0, total = r2(sub + tax);
+    var cells = '<div><span>Books (' + n + ' × ' + money(each) + ')</span><strong>' + money(books) + '</strong></div>' +
+      '<div><span>Shipping</span><strong' + (quoted ? ' class="calc-q">Quoted separately' : '>' + money(ship)) + '</strong></div>' +
+      (cad ? '<div><span>HST (13%)</span><strong>' + money(tax) + '</strong></div>' : '<div><span>Tax</span><strong>None</strong></div>') +
+      '<div class="calc-total"><span>' + (quoted ? 'Total before shipping' : 'Your total') + '</span><strong>' + money(total) + '</strong></div>';
+    out.innerHTML = '<div class="calc-grid">' + cells + '</div>' +
+      '<p class="calc-small" style="margin-top:14px">50% off the ' + money(price) + ' Amazon paperback price.' + (quoted ? ' We’ll quote shipping for orders of 250 or more copies.' : '') + '</p>';
   }
-  function pickBook() { var b = BOOKS[book.value]; pages.value = b.pages || ''; pages.placeholder = b.pages ? '' : 'e.g. 200'; update(); }
-  book.addEventListener('change', pickBook);
-  [store, pages, qty].forEach(function (el) { el.addEventListener('input', update); el.addEventListener('change', update); });
-  pickBook();
+  book.addEventListener('change', update);
+  [store, qty].forEach(function (el) { el.addEventListener('input', update); el.addEventListener('change', update); });
+  update();
 })();
 </script>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-X56QHPP5M7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-X56QHPP5M7');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Author Copy Calculator | Entrechat Press</title>
+<meta name="description" content="Work out the cost of an author copy order for your Entrechat Press book.">
+<link rel="canonical" href="https://www.entrechatpress.com/author-copy-calculator/">
+<meta property="og:site_name" content="Entrechat Press">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Author Copy Calculator | Entrechat Press">
+<meta property="og:description" content="Work out the cost of an author copy order for your Entrechat Press book.">
+<meta property="og:url" content="https://www.entrechatpress.com/author-copy-calculator/">
+<meta property="og:image" content="https://www.entrechatpress.com/images/logo-share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;1,400&family=Poppins:wght@400&display=swap">
+<link rel="stylesheet" href="/css/site.css?v=20">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["Organization", "ProfessionalService"], "@id": "https://www.entrechatpress.com/#org", "name": "Entrechat Press", "url": "https://www.entrechatpress.com/", "logo": "https://www.entrechatpress.com/images/logo.webp", "image": "https://www.entrechatpress.com/images/logo-share.png", "description": "Toronto hybrid publisher offering ghostwriting, book coaching, editing, publishing and marketing for first-time nonfiction authors.", "address": {"@type": "PostalAddress", "addressLocality": "Toronto", "addressRegion": "ON", "addressCountry": "CA"}, "areaServed": ["CA", "US"], "knowsAbout": ["Ghostwriting", "Book coaching", "Manuscript editing", "Hybrid publishing", "Book marketing", "Nonfiction"], "founder": {"@id": "https://www.entrechatpress.com/#adina"}, "sameAs": ["https://www.instagram.com/entrechat.press/", "https://www.linkedin.com/company/106024954/", "https://www.youtube.com/@entrechatpress1", "https://www.facebook.com/p/Entrechat-Press-61572424539519/", "https://fable.co/author/entrechat-press"]}, {"@type": "Person", "@id": "https://www.entrechatpress.com/#adina", "name": "Adina Samuels", "jobTitle": "Founder and Publisher", "worksFor": {"@id": "https://www.entrechatpress.com/#org"}, "url": "https://www.entrechatpress.com/about/", "description": "Publishing strategist, author coach and founder of Entrechat Press, with 20+ years of experience helping first-time nonfiction authors turn their expertise into finished books.", "memberOf": [{"@type": "Organization", "name": "Independent Book Publishers Association"}, {"@type": "Organization", "name": "Association of Ghostwriters"}], "sameAs": ["https://www.linkedin.com/in/adinasamuels/", "https://www.instagram.com/adinasamuels/", "https://www.youtube.com/@adinasamuels", "https://www.amazon.ca/e/B0GNNV7N42"]}, {"@type": "WebPage", "@id": "https://www.entrechatpress.com/author-copy-calculator/", "url": "https://www.entrechatpress.com/author-copy-calculator/", "name": "Author Copy Calculator | Entrechat Press", "description": "Work out the cost of an author copy order for your Entrechat Press book.", "isPartOf": {"@id": "https://www.entrechatpress.com/#site"}, "about": {"@id": "https://www.entrechatpress.com/#org"}}]}</script>
+<meta name="robots" content="noindex">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Entrechat Press home"><img src="/images/logo.webp" alt="Entrechat Press" width="1000" height="1000"></a>
+    <nav class="nav" aria-label="Main"><a href="/write/">Write.</a><a href="/publish/">Publish.</a><a href="/market/">Market.</a><a href="/about/">About.</a><a href="/our-books/">Our Titles.</a><a href="/resources/">Resources.</a></nav>
+    <a class="btn outline head-btn" href="/contact/">Build Your Book</a>
+    <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile"><a href="/write/">Write.</a><a href="/publish/">Publish.</a><a href="/market/">Market.</a><a href="/about/">About.</a><a href="/our-books/">Our Titles.</a><a href="/resources/">Resources.</a><a class="btn" href="/contact/">Build Your Book</a></nav>
+</header>
+<main id="main">
+
+<section class="sec t-beige form-page">
+  <div class="wrap">
+    <h1 class="center">Author Copy Calculator</h1>
+    <p class="center">Pick your book and how many paperback copies you’d like, and see what your order costs.</p>
+    <div class="calc" id="copy-calc">
+      <h2>Your author copy order</h2>
+      <p class="calc-cad">Choose Amazon.ca for prices in Canadian dollars (CAD), or Amazon.com for US dollars (USD).</p>
+      <div class="calc-in ac-in">
+        <label>Book
+          <select id="a-book"></select>
+        </label>
+        <label>Order from
+          <select id="a-store">
+            <option value="ca">Amazon.ca (CAD)</option>
+            <option value="com">Amazon.com (USD)</option>
+          </select>
+        </label>
+        <label>Pages
+          <input id="a-pages" type="number" min="24" max="828" step="2" inputmode="numeric">
+        </label>
+        <label>Copies
+          <input id="a-qty" type="number" min="1" step="1" value="10" inputmode="numeric">
+        </label>
+      </div>
+      <div class="calc-out" id="a-out" aria-live="polite"></div>
+      <p class="calc-note">Paperback, black ink, standard trim size. Print cost uses Amazon KDP’s printing cost formula (a fixed cost per book plus a cost per page). Retail prices are rounded to the nearest dollar. Shipping and tax aren’t included: Amazon adds them at checkout, based on where the books are going.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.ac-in { grid-template-columns: 1.4fr 1fr 1fr; }
+.ac-in label:first-child { grid-column: 1 / -1; }
+.ac-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.ac-opt { background: var(--beige); padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; }
+.ac-opt h3 { font-size: 1.05rem; margin: 0; }
+.ac-opt .ac-how { font-size: .85rem; color: #555; margin: 0 0 6px; }
+.ac-opt .ac-row { display: flex; justify-content: space-between; gap: 12px; font-size: .95rem; }
+.ac-opt .ac-total { border-top: 1px solid #c9bfa8; padding-top: 8px; margin-top: 4px; font-size: 1.1rem; }
+.ac-opt .ac-total strong { color: var(--red); font-weight: 500; }
+@media (max-width: 700px) { .ac-in { grid-template-columns: 1fr 1fr; } .ac-in label:nth-child(2) { grid-column: 1 / -1; } .ac-two { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+(function () {
+  // Page counts: Thinking On Your Feet, Through Darkness I Saw Light and Seeds of Subversion from the final print interior PDFs in Drive (Dec 3, 2026).
+  // write it. from the paperback's retail listing (150 pages). The rest are blank until we add them; authors can type their page count.
+  // Retail prices: the same rounded prices as the bulk order page (CAD from Amazon.ca, USD from the EP Books Register).
+  var BOOKS = [
+    { title: "Thinking On Your Feet", author: "Chris Graham", pages: 142, retail: { ca: 24, com: 20 } },
+    { title: "Through Darkness I Saw Light", author: "Rebecca Azuelos", pages: 176, retail: { ca: 22, com: 20 } },
+    { title: "If I Can, You Can", author: "Damindra Dias", pages: null, retail: { ca: 25, com: 22 } },
+    { title: "Seeds of Subversion", author: "Noa Tal", pages: 515, retail: { ca: 30, com: 22 } },
+    { title: "The $50M Consulting Firm", author: "Mark Orttung & Doug Taylor", pages: null, retail: { ca: 22, com: 15 } },
+    { title: "White Men, I Need You!", author: "Sema Burney", pages: null, retail: { ca: 25, com: 19 } },
+    { title: "Thank God I Failed", author: "Orlando Da Silva", pages: null, retail: { ca: 30, com: 22 } },
+    { title: "write it.", author: "Adina Samuels", pages: 150, retail: { ca: 14, com: null } }
+  ];
+  // Amazon KDP paperback printing cost, black ink, regular trim sizes (kdp.amazon.com help topic G201834330, checked Dec 3, 2026).
+  // 24–110 pages: fixed cost only. 110–828 pages: fixed cost + cost per page.
+  var KDP = {
+    ca:  { cur: "CAD", shortFixed: 2.99, fixed: 1.26, perPage: 0.016 },
+    com: { cur: "USD", shortFixed: 2.30, fixed: 1.00, perPage: 0.012 }
+  };
+  var AUTHOR_DISCOUNT = 0.5; // 50% off retail, per the publishing agreement
+
+  var $ = function (id) { return document.getElementById(id); };
+  var book = $('a-book'), store = $('a-store'), pages = $('a-pages'), qty = $('a-qty'), out = $('a-out');
+  BOOKS.forEach(function (b, i) { var o = document.createElement('option'); o.value = i; o.textContent = '“' + b.title + '” by ' + b.author; book.appendChild(o); });
+  var r2 = function (n) { return Math.round(n * 100) / 100; };
+  var money = function (n, cur) { return '$' + n.toLocaleString('en-CA', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ' + cur; };
+  var esc = function (s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; };
+
+  function printCost(p, k) { return r2(p <= 110 ? k.shortFixed : k.fixed + p * k.perPage); }
+
+  function update() {
+    var b = BOOKS[book.value], k = KDP[store.value], cur = k.cur;
+    var n = Math.max(0, Math.floor(+qty.value || 0)), p = Math.floor(+pages.value || 0);
+    if (n < 1) { out.innerHTML = '<p class="calc-small">Enter how many copies you’d like.</p>'; return; }
+    var html = '<div class="ac-two">';
+    // Option 1: print cost
+    if (p >= 24 && p <= 828) {
+      var each = printCost(p, k);
+      html += '<div class="ac-opt"><h3>Print cost</h3><p class="ac-how">What Amazon charges to print each copy (' + p + ' pages)</p>' +
+        '<div class="ac-row"><span>Per copy</span><span>' + money(each, cur) + '</span></div>' +
+        '<div class="ac-row ac-total"><span>' + n + (n === 1 ? ' copy' : ' copies') + '</span><strong>' + money(r2(each * n), cur) + '</strong></div></div>';
+    } else {
+      html += '<div class="ac-opt"><h3>Print cost</h3><p class="ac-how">Enter the book’s page count (24 to 828) to see the print cost. It’s on the book’s copyright page or Amazon listing.</p></div>';
+    }
+    // Option 2: 50% off retail
+    var rp = b.retail[store.value];
+    if (rp) {
+      var half = r2(rp * AUTHOR_DISCOUNT);
+      html += '<div class="ac-opt"><h3>50% off retail</h3><p class="ac-how">Half the list price of ' + money(rp, cur) + '</p>' +
+        '<div class="ac-row"><span>Per copy</span><span>' + money(half, cur) + '</span></div>' +
+        '<div class="ac-row ac-total"><span>' + n + (n === 1 ? ' copy' : ' copies') + '</span><strong>' + money(r2(half * n), cur) + '</strong></div></div>';
+    } else {
+      html += '<div class="ac-opt"><h3>50% off retail</h3><p class="ac-how">“' + esc(b.title) + '” has no ' + cur + ' list price yet. Try Amazon.ca.</p></div>';
+    }
+    out.innerHTML = html + '</div><p class="calc-big" style="font-size:var(--f-small)">Plus shipping and tax, added at checkout.</p>';
+  }
+  function pickBook() { var b = BOOKS[book.value]; pages.value = b.pages || ''; pages.placeholder = b.pages ? '' : 'e.g. 200'; update(); }
+  book.addEventListener('change', pickBook);
+  [store, pages, qty].forEach(function (el) { el.addEventListener('input', update); el.addEventListener('change', update); });
+  pickBook();
+})();
+</script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Entrechat Press &middot; Toronto, Canada</p>
+    <div class="social">
+      <a href="https://www.linkedin.com/company/106024954/" aria-label="Entrechat Press on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+      <a href="https://www.instagram.com/entrechat.press/" aria-label="Entrechat Press on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95C23.73 2.7 21.31.27 16.95.07 15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg></a>
+      <a href="https://www.youtube.com/@entrechatpress1" aria-label="Entrechat Press on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg></a>
+    </div>
+  </div>
+</footer>
+<script src="/js/site.js?v=4" defer></script>
+</body>
+</html>

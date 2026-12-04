@@ -421,10 +421,15 @@ a.btn[href="/contact/"]:hover { transform: translateY(-2px); box-shadow: 0 6px 1
 }
 
 /* Author journey pages (hidden, shared with authors) */
-.journey .row p.you { font-size: var(--f-small); margin-top: .8em; }
-.journey .row p.you strong, .journey .pair p.you strong { color: var(--red); }
+.journey .do { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 36px; }
+.journey .do h5 { font-size: var(--f-small); font-weight: 500; text-transform: uppercase; letter-spacing: .04em; margin: 0 0 .3em; }
+.journey .do .you h5 { color: var(--red); }
+.journey .do .ticks { font-size: var(--f-small); margin-bottom: 0; }
+.journey .incl { font-size: var(--f-small); margin-top: 1em; }
+.journey .incl strong { color: var(--red); }
 .journey .pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 44px); }
+.journey .pair .do { grid-template-columns: 1fr; gap: 14px; }
+.journey .pair .card .label { margin-bottom: 1em; }
 .journey .pair .card .label p { font-size: var(--f-faq); margin-bottom: .3em; }
 .journey .pair .card .label p span { background: var(--squiggle) no-repeat left bottom / 100% .25em; padding-bottom: .1em; }
-.journey .pair p.you { font-size: var(--f-small); margin-top: .8em; }
-@media (max-width: 860px) { .journey .pair { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .journey .pair, .journey .do { grid-template-columns: 1fr; } }

@@ -419,3 +419,24 @@ a.btn[href="/contact/"]:hover { transform: translateY(-2px); box-shadow: 0 6px 1
   .calc-in { grid-template-columns: 1fr; }
   .calc-grid { grid-template-columns: 1fr 1fr; }
 }
+
+/* Author journey pages (hidden, shared with authors): stages as dashed cards, side-by-side stages in one step */
+.journey .rows { margin-top: clamp(30px, 4vw, 50px); }
+.journey .row { grid-template-columns: 240px 1fr; }
+.journey .label .wk { font-size: var(--f-small); color: var(--ink); opacity: .75; margin-top: .3em; }
+.journey .do { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 36px; }
+.journey .do h5 { font-size: var(--f-small); font-weight: 500; margin: 0 0 .2em; }
+.journey .do .you h5 { color: var(--red); }
+.journey .do .ticks { font-size: var(--f-small); margin-bottom: 0; }
+.journey .incl { grid-column: 1 / -1; font-size: var(--f-small); margin-top: 6px; padding: 10px 14px; background: var(--cream); border-radius: 6px; }
+.journey .incl strong { color: var(--red); }
+.journey .pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 36px); }
+.journey .pair .card { padding: 32px 30px 36px; }
+.journey .pair .do { grid-template-columns: 1fr; }
+.journey .pair h4 { margin-bottom: .4em; }
+.journey .step-head { margin-bottom: 14px; }
+.journey .step-head p { font-size: var(--f-faq); margin-bottom: .2em; }
+.journey .step-head p span { background: var(--squiggle) no-repeat left bottom / 100% .25em; padding-bottom: .1em; }
+@media (max-width: 860px) {
+  .journey .row, .journey .do, .journey .pair { grid-template-columns: 1fr; }
+}

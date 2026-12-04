@@ -130,5 +130,13 @@
  "/write/": {
   "date": "2026-11-23",
   "hash": "83fce3c4e94c3e22302554cd6f5105d24cdc749c"
+ },
+ "/your-journey-assisted/": {
+  "date": "2026-12-04",
+  "hash": "b40155a983ae1577876f7e04ccb83170a1a73460"
+ },
+ "/your-journey-hybrid/": {
+  "date": "2026-12-04",
+  "hash": "45df2445e6a9c40ec45e2d74c62366f286a8fe52"
  }
 }

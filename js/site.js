@@ -89,3 +89,30 @@
     document.documentElement.classList.remove('has-announce');
   });
 })();
+
+// Google Analytics events (Dec 11, 2026): calls booked and guide sign-ups, so we can see which pages and sources lead to them.
+(function () {
+  function ev(name, params) { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); }
+  var path = location.pathname;
+  // Guide sign-up: the 5 Questions form sends people to this page after they submit.
+  if (path.indexOf('/book-blueprint-thank-you') === 0) ev('guide_signup', { method: 'zoho_form' });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    if (/the-5-questions-book-blueprint-guide\.pdf/.test(href)) ev('guide_download', { page: path });
+    else if (/\/discovery-call\/?$|\/discovery-call\/?[?#]|bookings\.entrechatpress\.com/.test(href)) ev('book_call_click', { page: path, link_text: (a.textContent || '').trim().slice(0, 60) });
+    else if (/\/book-blueprint-booking|buy\.stripe\.com/.test(href)) ev('blueprint_click', { page: path, link_text: (a.textContent || '').trim().slice(0, 60) });
+  });
+  // Completed booking inside the Zoho Bookings embed (it posts a message to the page when a booking is confirmed).
+  var booked = false;
+  window.addEventListener('message', function (e) {
+    if (booked || !/bookings\.entrechatpress\.com|zoho|nimbuspop/.test(e.origin || '')) return;
+    var d = e.data;
+    var s = typeof d === 'string' ? d : (function () { try { return JSON.stringify(d); } catch (x) { return ''; } })();
+    if (/booked|booking_?success|appointment_?(created|confirmed|booked)|confirmation/i.test(s)) {
+      booked = true;
+      ev('call_booked', { page: path });
+    }
+  });
+})();

@@ -80,8 +80,12 @@
   "hash": "f652dbfaf1c7abbd9ef5e2a9f459d4d4c55e3216"
  },
  "/resources/": {
-  "date": "2026-12-02",
-  "hash": "8f493dde76cc1676b1bda023b82ddd7125b12706"
+  "date": "2026-12-14",
+  "hash": "fe3f8ac72032d79d0daf5ea992acc401949dbc0a"
+ },
+ "/resources/do-i-need-an-outline/": {
+  "date": "2026-12-14",
+  "hash": "3b2333d04f4e34f09fd2fba4ee88d0ad4cf66cc4"
  },
  "/resources/ghostwriting-vs-book-coaching/": {
   "date": "2026-11-23",
@@ -90,6 +94,10 @@
  "/resources/is-my-book-idea-good-enough/": {
   "date": "2026-12-02",
   "hash": "53114ec3b7e46ef388783cd952fa161c78a2b827"
+ },
+ "/resources/is-writing-a-book-worth-it/": {
+  "date": "2026-12-14",
+  "hash": "ca494fa0f1cc228355744d5c8eed076ec2778010"
  },
  "/resources/publishing-paths/": {
   "date": "2026-11-29",

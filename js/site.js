@@ -104,15 +104,11 @@
     else if (/\/discovery-call\/?$|\/discovery-call\/?[?#]|bookings\.entrechatpress\.com/.test(href)) ev('book_call_click', { page: path, link_text: (a.textContent || '').trim().slice(0, 60) });
     else if (/\/book-blueprint-booking|buy\.stripe\.com/.test(href)) ev('blueprint_click', { page: path, link_text: (a.textContent || '').trim().slice(0, 60) });
   });
-  // Completed booking inside the Zoho Bookings embed (it posts a message to the page when a booking is confirmed).
-  var booked = false;
-  window.addEventListener('message', function (e) {
-    if (booked || !/bookings\.entrechatpress\.com|zoho|nimbuspop/.test(e.origin || '')) return;
-    var d = e.data;
-    var s = typeof d === 'string' ? d : (function () { try { return JSON.stringify(d); } catch (x) { return ''; } })();
-    if (/booked|booking_?success|appointment_?(created|confirmed|booked)|confirmation/i.test(s)) {
-      booked = true;
-      ev('call_booked', { page: path });
-    }
-  });
+  // Thank-you pages (Dec 16, 2026): Zoho sends people here after they finish, so landing here = a lead or a booked call.
+  // If Zoho opens the page inside its own embed box, move it to the full window first and count it there.
+  var done = { '/contact-thank-you/': 'contact_submit', '/call-booked/': 'call_booked' }[path];
+  if (done) {
+    if (window.top !== window.self) { try { window.top.location.href = location.href; } catch (x) {} }
+    else ev(done, { method: 'zoho' });
+  }
 })();

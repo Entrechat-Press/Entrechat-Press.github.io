@@ -43,6 +43,14 @@
   "date": "2026-11-23",
   "hash": "6f40df8ea5e18e2a383143e56dfb0b06f89d11ba"
  },
+ "/call-booked/": {
+  "date": "2026-12-16",
+  "hash": "95cc4aeab521cd86c147943bd9518635d14b30e0"
+ },
+ "/contact-thank-you/": {
+  "date": "2026-12-16",
+  "hash": "6f8b6fc00597d715e839d951bf9803e86c83680c"
+ },
  "/contact/": {
   "date": "2026-11-23",
   "hash": "a586b3229d14cbb621fc6603b7c81b3e1bbd1728"

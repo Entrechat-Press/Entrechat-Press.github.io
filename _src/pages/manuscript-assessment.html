@@ -1,0 +1,152 @@
+<!--
+title: Manuscript Assessment | Entrechat Press
+description: You've written the book. We read your full manuscript, tell you what's working and what isn't, and map out exactly what an edit would need to do.
+path: /manuscript-assessment/
+noindex: yes
+image: @24b86361
+-->
+<style>
+.bp-steps { list-style: none; counter-reset: s; padding: 0; margin: clamp(30px, 4vw, 50px) 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(18px, 3vw, 36px); }
+.bp-steps li { counter-increment: s; background: var(--cream, #fefbf6); padding: 26px 24px 30px; box-shadow: 1px 2px 3px rgba(0,0,0,.12); font-size: var(--f-small); }
+.bp-steps li::before { content: "0" counter(s); display: block; font-size: var(--f-h4); color: var(--red); margin-bottom: .4em; }
+.bp-steps h3 { font-size: var(--f-body); margin: 0 0 .4em; }
+.bp-steps p { margin: 0; }
+.bp-get { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 52px); margin-top: clamp(30px, 4vw, 50px); }
+.bp-get > div { border-top: 2px solid var(--red); padding-top: 18px; }
+.bp-get h3 { font-size: var(--f-h4); margin-bottom: .4em; }
+.checkout { max-width: 640px; margin: clamp(30px, 4vw, 46px) auto 0; background: var(--cream, #fefbf6); color: var(--ink, #111); padding: clamp(28px, 4vw, 48px); box-shadow: 1px 2px 6px rgba(0,0,0,.25); text-align: center; }
+.checkout .price { font-size: var(--f-h2); line-height: 1; margin: 0 0 .2em; }
+.checkout .price small { font-size: var(--f-small); }
+.checkout .note { font-size: var(--f-small); margin: 0 0 1.2em; }
+.checkout .btn { width: 100%; }
+.checkout .fine { font-size: .95rem; margin: 1.2em 0 0; opacity: .85; }
+.checkout .fine a { color: inherit; }
+.cur { display: inline-flex; border: 1px solid var(--red); border-radius: 999px; overflow: hidden; margin: 0 0 14px; font-size: .85rem; }
+.cur label { cursor: pointer; }
+.cur input { position: absolute; opacity: 0; pointer-events: none; }
+.cur span { display: block; padding: 4px 14px; color: var(--red); transition: background .15s, color .15s; }
+.cur input:checked + span { background: var(--red); color: var(--cream); }
+.cur input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: -3px; }
+@media (max-width: 900px) { .bp-steps, .bp-get { grid-template-columns: 1fr; } }
+</style>
+
+<section class="sec hero t-black overlay" style="--ov:rgba(0,0,0,.58);background-image:url(@24b86361)">
+  <div class="wrap">
+    <p class="eyebrow">For authors with a manuscript</p>
+    <h1>The Manuscript Assessment.</h1>
+    <p>You've written the book. Before you edit, we read it closely and tell you exactly what it needs.</p>
+    <div class="btns"><a class="btn" href="#checkout">Get your assessment</a><a class="btn outline" href="#how" style="color:var(--cream);border-color:var(--cream)">How it works</a></div>
+  </div>
+</section>
+
+<section class="sec t-beige">
+  <div class="wrap grid-2">
+    <div>
+      <p class="eyebrow">Know where your book stands</p>
+      <h2><strong>Finished a draft? Let's see what it needs.</strong></h2>
+    </div>
+    <div>
+      <p>You've done the hard part. The words are on the page.</p>
+      <p>What you need now is an honest read from people who know what makes a book work. We read your full manuscript and compare the book you wrote with the book it could be, looking at:</p>
+      <ul class="ticks">
+        <li>Who your book is for, and whether it speaks to them</li>
+        <li>How your structure holds together</li>
+        <li>Your voice, and whether it comes through</li>
+        <li>What's working, and what isn't</li>
+        <li>What an edit would need to accomplish</li>
+      </ul>
+      <p>Then we walk you through it, so you know your next step.</p>
+      <div class="btns"><a class="btn" href="#checkout">Get your assessment</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec paper">
+  <div class="wrap">
+    <p class="eyebrow center">What you walk away with</p>
+    <h2 class="center"><strong>Your assessment and your edit roadmap</strong></h2>
+    <div class="bp-get">
+      <div>
+        <h3>Your written assessment</h3>
+        <p>A clear summary of your book, what's working, what isn't and our recommendations, all in writing and yours to keep.</p>
+      </div>
+      <div>
+        <h3>Your edit roadmap</h3>
+        <p>What a developmental edit would need to do. If you edit with us, it becomes your editor's brief and sets the scope of the work.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec t-beige" id="how">
+  <div class="wrap">
+    <p class="eyebrow center">Simple from start to finish</p>
+    <h2 class="center"><strong>How it works</strong></h2>
+    <ol class="bp-steps">
+      <li><h3>Book your spot</h3><p>Pay for your assessment below. It takes a minute.</p></li>
+      <li><h3>Pick a time</h3><p>You'll go straight to our calendar to choose a time for your call.</p></li>
+      <li><h3>Send your manuscript</h3><p>Share your full manuscript with us before the call so we can read it closely.</p></li>
+      <li><h3>Walk through it</h3><p>We spend 60 minutes on Google Meet going through your assessment and your next steps.</p></li>
+    </ol>
+    <div class="btns" style="justify-content:center;margin-top:40px"><a class="btn" href="#checkout">Get started</a></div>
+  </div>
+</section>
+
+<section class="sec t-red" id="checkout">
+  <div class="wrap">
+    <p class="eyebrow center">Ready when you are</p>
+    <h2 class="center"><strong>Let's see what your book needs.</strong></h2>
+    <p class="center mid">One close read. A clear plan for your edit.</p>
+    <div class="checkout">
+      <div class="cur" role="radiogroup" aria-label="Currency">
+        <label><input type="radio" name="cur" value="CAD" checked><span>CAD</span></label>
+        <label><input type="radio" name="cur" value="USD"><span>USD</span></label>
+      </div>
+      <p class="price" id="bp-price">$1,200 <small>CAD</small></p>
+      <p class="note" id="bp-note">Your full manuscript assessment and a 60-minute call. Plus tax.</p>
+      <a class="btn" id="bp-pay" href="https://buy.stripe.com/14AfZhgj8cG56Bp3ZW2880g">Get my assessment</a>
+      <p class="fine">Edit with us afterwards and the $1,200 is credited toward your developmental edit.<br>Have questions first? <a href="/discovery-call/">Book a free discovery call</a>.</p>
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  var opts = {
+    CAD: { price: '$1,200 <small>CAD</small>', note: 'Your full manuscript assessment and a 60-minute call. Plus tax.', url: 'https://buy.stripe.com/14AfZhgj8cG56Bp3ZW2880g' },
+    USD: { price: '$1,200 <small>USD</small>', note: 'Your full manuscript assessment and a 60-minute call.', url: 'https://buy.stripe.com/8x27sL3wmcG5e3R9kg2880h' }
+  };
+  var radios = document.querySelectorAll('.cur input');
+  function set(c) {
+    var o = opts[c];
+    document.getElementById('bp-price').innerHTML = o.price;
+    document.getElementById('bp-note').textContent = o.note;
+    document.getElementById('bp-pay').href = o.url;
+    radios.forEach(function (r) { r.checked = r.value === c; });
+  }
+  radios.forEach(function (r) { r.addEventListener('change', function () { set(r.value); }); });
+  // Visitors outside Canada start on USD.
+  try {
+    var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    var ca = /^America\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Moncton|Montreal|Whitehorse|Yellowknife|Iqaluit|Glace_Bay|Goose_Bay|Swift_Current|Dawson_Creek|Fort_Nelson|Creston|Rankin_Inlet|Cambridge_Bay|Inuvik|Atikokan|Blanc-Sablon|Thunder_Bay|Nipigon|Rainy_River|Dawson)$/.test(tz);
+    if (tz && !ca) set('USD');
+  } catch (e) {}
+})();
+</script>
+
+<section class="sec t-black overlay faq">
+  <div class="wrap">
+    <p class="eyebrow center">What you might be wondering</p>
+    <h2 class="center">Frequently Asked Questions</h2>
+    <div class="faq-cols">
+      <div>
+        <details><summary>Do I need a finished manuscript?</summary><div class="ans"><p>Yes. The assessment is for authors who already have a manuscript. Still at the idea stage? Start with the <a href="/book-blueprint/">Book Blueprint</a>.</p></div></details>
+        <details><summary>Is the fee credited if I edit with you?</summary><div class="ans"><p>Yes. If you go on to a developmental edit with us, the $1,200 is credited toward it.</p></div></details>
+        <details><summary>Do I have to sign up for anything else?</summary><div class="ans"><p>No. It's one assessment with no contract, and it's yours to keep. Whether you edit with us afterwards is up to you.</p></div></details>
+      </div>
+      <div>
+        <details><summary>What happens after I pay?</summary><div class="ans"><p>You'll go straight to our calendar to pick your time. If you close the page by accident, <a href="/contact/">get in touch</a> and we'll send you the link.</p></div></details>
+        <details><summary>What kinds of books do you help with?</summary><div class="ans"><p>Nonfiction, mostly business, memoir and thought leadership. Many of our authors are executives, founders and coaches writing their first book.</p></div></details>
+      </div>
+    </div>
+  </div>
+</section>

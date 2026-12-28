@@ -96,12 +96,16 @@
   "hash": "f652dbfaf1c7abbd9ef5e2a9f459d4d4c55e3216"
  },
  "/resources/": {
-  "date": "2026-12-14",
-  "hash": "fe3f8ac72032d79d0daf5ea992acc401949dbc0a"
+  "date": "2026-12-28",
+  "hash": "98caa7f4edd67e7dc502d2dc419812701107a9ce"
  },
  "/resources/do-i-need-an-outline/": {
   "date": "2026-12-14",
   "hash": "3b2333d04f4e34f09fd2fba4ee88d0ad4cf66cc4"
+ },
+ "/resources/find-time-to-write-a-book/": {
+  "date": "2026-12-28",
+  "hash": "a5443caf061706d7cabcad88dd03f96195983f62"
  },
  "/resources/ghostwriting-vs-book-coaching/": {
   "date": "2026-11-23",

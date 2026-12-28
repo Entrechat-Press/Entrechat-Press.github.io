@@ -107,9 +107,9 @@ image: @24b86361
     <h2 class="center"><strong>Let's build your book.</strong></h2>
     <p class="center mid">One session. A clear plan for your whole book.</p>
     <div class="checkout">
-      <p class="price" id="bp-price">$1,200 <small>CAD</small></p>
-      <p class="note" id="bp-note">Your 60-minute session, your Book Blueprint and your Book Map. Plus tax.</p>
-      <a class="btn" id="bp-pay" href="https://buy.stripe.com/8x228rc2SeOd5xldAw2880e" target="_blank" rel="noopener">Book my Blueprint session</a>
+      <p class="price" id="bp-price">$1,200 <small>USD</small></p>
+      <p class="note" id="bp-note">Your 60-minute session, your Book Blueprint and your Book Map.</p>
+      <a class="btn" id="bp-pay" href="https://buy.stripe.com/28E6oH6Iy5dD9NB5402880f" target="_blank" rel="noopener">Book my Blueprint session</a>
       <p class="fine">Have questions first? <a href="/discovery-call/" target="_blank" rel="noopener">Book a free discovery call</a>.</p>
     </div>
   </div>
@@ -126,9 +126,9 @@ image: @24b86361
     document.getElementById('bp-note').textContent = o.note;
     document.getElementById('bp-pay').href = o.url;
   }
-  // Visitors in the United States see USD. Everyone else (Canada and all other countries) sees CAD.
+  // Visitors in Canada see CAD. Everyone else sees USD.
   var KEY = 'ep_country', DAY = 864e5;
-  function pick(country) { set(country === 'US' ? 'USD' : 'CAD'); }
+  function pick(country) { set(country === 'CA' ? 'CAD' : 'USD'); }
   function saved() {
     try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.c && Date.now() - s.t < 30 * DAY) return s.c; } catch (e) {}
     return '';
@@ -140,8 +140,8 @@ image: @24b86361
   // 2. A quick first guess from the device's time zone, so the price doesn't jump.
   try {
     var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-    var us = /^(America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Juneau|Sitka|Nome|Yakutat|Metlakatla|Adak|Boise|Detroit|Menominee|Indiana\/.*|Kentucky\/.*|North_Dakota\/.*)|Pacific\/Honolulu)$/.test(tz);
-    pick(us ? 'US' : '');
+    var ca = /^(America\/(Toronto|Montreal|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Swift_Current|Moncton|Glace_Bay|Goose_Bay|Blanc-Sablon|Thunder_Bay|Nipigon|Rainy_River|Atikokan|Coral_Harbour|Iqaluit|Pangnirtung|Rankin_Inlet|Resolute|Cambridge_Bay|Yellowknife|Inuvik|Whitehorse|Dawson|Dawson_Creek|Fort_Nelson|Creston)|Canada\/.*)$/.test(tz);
+    pick(ca ? 'CA' : '');
   } catch (e) { pick(''); }
   // 3. The visitor's country from their internet address, remembered for 30 days.
   try {

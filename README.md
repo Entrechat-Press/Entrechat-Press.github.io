@@ -20,7 +20,7 @@ All forms are Zoho Forms embeds. Their URLs are listed at the top of `_src/build
 
 ## Domain and forwarding pages
 
-`CNAME` tells GitHub Pages the site lives at www.entrechatpress.com. The folders `home/`, `blog/`, `test/`, `publishing-template/` and `onboarding-1/` are hand-written forwarding pages for old addresses (`onboarding-1/` goes to `/onboarding/`); the build doesn't touch them.
+`CNAME` tells GitHub Pages the site lives at www.entrechatpress.com. The folders `home/`, `blog/`, `test/`, `publishing-template/` and `onboarding-1/` are hand-written forwarding pages for old addresses (`onboarding-1/` goes to `/onboarding/`); the build doesn't touch them. `if-i-can-you-can-damindra-dias/About/` is another one: podcast directories link to that broken address because the show notes ran the book link into the word "About".
 
 ## Announcement bar
 
